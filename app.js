@@ -1,6 +1,6 @@
-/* Malyaz — Mehmet Ali Yaz'ın şiir ve makaleleri */
+/* MAYA — Mehmet Ali Yaz'ın şiir ve makaleleri */
 'use strict';
-const APP_VER = '1.0.0';
+const APP_VER = '1.0.1';
 const DATA_PATH = 'data/library.enc';
 const ITER = 310000;
 const AAD = new TextEncoder().encode('malyaz1');
@@ -69,7 +69,7 @@ function applySet() {
   const m = $('meta[name="theme-color"]'); if (m) m.content = S.set.theme === 'gece' ? '#11151d' : S.set.theme === 'sepya' ? '#ece2cf' : '#eceee8';
 }
 function emptyLib() {
-  return { v: 1, meta: { app: 'Malyaz', author: 'Mehmet Ali Yaz', email: '' }, books: [
+  return { v: 1, meta: { app: 'MAYA', author: 'Mehmet Ali Yaz', email: '' }, books: [
     { id: 'terennum', title: 'Terennüm', subtitle: 'Şiirler', kind: 'poem', items: [] },
     { id: 'tinilar', title: 'Tınılar', subtitle: 'Makaleler', kind: 'essay', items: [] }] };
 }
@@ -165,7 +165,7 @@ function showLock({ text, changed, offline }) {
   const app = $('#app');
   app.innerHTML = `<div class="lock"><canvas aria-hidden="true"></canvas>
     <form class="label" autocomplete="off">
-      <h1>Malyaz</h1><p class="by">Mehmet Ali Yaz</p>
+      <h1>MAYA</h1><p class="by">Mehmet Ali Yaz</p>
       <label class="sr" for="pw">Parola</label>
       <input id="pw" type="password" placeholder="Parola" autocomplete="current-password" enterkeyhint="go" required>
       <button class="btn" type="submit">Aç</button>
@@ -293,7 +293,7 @@ function renderHome() {
   const L = S.lib, last = S.ud.last && findItem(S.ud.last.b, S.ud.last.i) ? S.ud.last : null;
   const v = verseOfDay();
   $('#app').innerHTML = `<div class="home screen">
-    <header class="mast"><h1>Malyaz</h1><span class="who">${esc(L.meta.author || 'Mehmet Ali Yaz')}</span></header>
+    <header class="mast"><h1>MAYA</h1><span class="who">${esc(L.meta.author || 'Mehmet Ali Yaz')}</span></header>
     ${S.author ? `<span class="author-pill">Yazar modu açık</span>` : ''}
     <div class="shelf">${L.books.map(b => `
       <a class="book" href="#/k/${esc(b.id)}">
@@ -606,7 +606,7 @@ async function makeCard(quote, bid, iid) {
 async function cardSheet(quote, bid, iid) {
   const blob = await makeCard(quote, bid, iid); const url = URL.createObjectURL(blob);
   const it = findItem(bid, iid);
-  const name = 'malyaz-' + (it.title || 'kart').toLowerCase().replace(/[^a-z0-9ğüşöçı]+/gi, '-').slice(0, 30) + '.png';
+  const name = 'maya-' + (it.title || 'kart').toLowerCase().replace(/[^a-z0-9ğüşöçı]+/gi, '-').slice(0, 30) + '.png';
   const file = new File([blob], name, { type: 'image/png' });
   const canShare = navigator.canShare && navigator.canShare({ files: [file] });
   sheet(`<h2>Alıntı kartı</h2><img class="cardprev" src="${url}" alt="Alıntı kartı önizlemesi">
@@ -694,18 +694,18 @@ function renderSettings() {
       <label class="item" style="cursor:pointer"><span>Yedekten geri yükle</span><input type="file" accept="application/json,.json" data-a="restore" hidden></label>
     </section>
     <section class="group"><h2>Uygulama</h2>
-      ${S.lib.meta.email ? `<a class="item" href="mailto:${esc(S.lib.meta.email)}?subject=${encodeURIComponent('Malyaz hakkında')}"><span>Yazara yaz</span></a>` : ''}
+      ${S.lib.meta.email ? `<a class="item" href="mailto:${esc(S.lib.meta.email)}?subject=${encodeURIComponent('MAYA hakkında')}"><span>Yazara yaz</span></a>` : ''}
       <button class="item" data-a="update"><span>Yeni yazıları denetle</span></button>
       <button class="item" data-a="lock"><span>Bu telefonda kilitle<small>Parola yeniden sorulur</small></span></button>
       ${A ? '' : `<button class="item" data-a="author"><span>Yazar girişi<small>Sadece Mehmet Ali Yaz için</small></span></button>`}
     </section>
-    <p class="foot">Malyaz, sürüm ${APP_VER}</p></div>`;
+    <p class="foot">MAYA, sürüm ${APP_VER}</p></div>`;
   bindLook($('#app'));
   const on = (a, f) => { const el = $(`[data-a="${a}"]`); if (el) el[a === 'restore' ? 'onchange' : 'onclick'] = f; };
   on('publish', publishSheet);
   on('pw', passwordSheet);
   on('mail', emailSheet);
-  on('export', () => download(JSON.stringify(S.lib, null, 1), `malyaz-icerik-${new Date().toISOString().slice(0, 10)}.json`, 'application/json'));
+  on('export', () => download(JSON.stringify(S.lib, null, 1), `maya-icerik-${new Date().toISOString().slice(0, 10)}.json`, 'application/json'));
   on('enc', async () => download(await seal(S.lib, S.key, S.kinfo), 'library.enc', 'application/octet-stream'));
   on('repo', () => authorSheet(true));
   on('logout', async () => {
@@ -713,7 +713,7 @@ function renderSettings() {
       S.author = null; LS.del('author'); LS.del('draft'); LS.del('edit'); await loadDraft(); route(); toast('Yazar modu kapatıldı.');
     }
   });
-  on('backup', () => download(JSON.stringify({ malyazNotlar: 1, ud: S.ud }, null, 1), `malyaz-notlarim-${new Date().toISOString().slice(0, 10)}.json`, 'application/json'));
+  on('backup', () => download(JSON.stringify({ malyazNotlar: 1, ud: S.ud }, null, 1), `maya-notlarim-${new Date().toISOString().slice(0, 10)}.json`, 'application/json'));
   on('restore', async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
@@ -722,7 +722,7 @@ function renderSettings() {
       for (const h of o.ud.hl || []) if (!have.has(h.id)) { S.ud.hl.push(h); n++; }
       for (const id of o.ud.fav || []) if (!S.ud.fav.includes(id)) S.ud.fav.push(id);
       Object.assign(S.ud.prog, o.ud.prog || {}); saveUD(); toast(`${n} vurgu geri yüklendi.`);
-    } catch (err) { toast('Bu dosya bir Malyaz yedeği değil.'); }
+    } catch (err) { toast('Bu dosya bir MAYA yedeği değil.'); }
   });
   on('update', async () => { toast('Denetleniyor…'); const before = LS.get('ver', null); await checkUpdates(); if (LS.get('ver', null) === before) toast('Yeni yazı yok.'); });
   on('lock', async () => { if (await ask('Bu telefonda kilitlensin mi?', 'Notların silinmez. Açmak için parolayı yeniden girersin.', 'Kilitle')) { LS.del('key'); LS.del('draft'); location.reload(); } });
@@ -842,7 +842,7 @@ function tokenHelp() {
     <ol style="padding-left:20px;margin:8px 0 0">
     <li>github.com’da sağ üstte profil resmi, sonra Settings.</li>
     <li>En altta Developer settings, sonra Personal access tokens, sonra Fine-grained tokens, sonra Generate new token.</li>
-    <li>Ad: Malyaz. Süre: 1 yıl. Repository access: Only select repositories, depo olarak malyaz.</li>
+    <li>Ad: MAYA. Süre: 1 yıl. Repository access: Only select repositories, depo olarak malyaz.</li>
     <li>Permissions bölümünde Contents: Read and write.</li>
     <li>Generate token deyip çıkan uzun yazıyı kopyala ve buraya yapıştır.</li></ol></details>`;
 }
@@ -896,7 +896,7 @@ function passwordSheet() {
 /* ================= ilk kurulum ================= */
 function showSetup() {
   tabs(false);
-  $('#app').innerHTML = `<div class="setup screen"><h1>Malyaz kurulumu</h1>
+  $('#app').innerHTML = `<div class="setup screen"><h1>MAYA kurulumu</h1>
     <p>Henüz yayınlanmış içerik yok. Bu adımı sadece yazar bir kez yapar: içerik şifrelenir ve GitHub’a yüklenir.</p>
     <label class="field"><span>İçerik dosyası</span><input id="file" type="file" accept=".json,application/json"><small>Sana gönderilen malyaz-icerik.json dosyası. Seçmezsen kitaplar boş başlar.</small></label>
     <label class="field"><span>Okuyucu parolası</span><input id="p1" type="password" autocomplete="new-password"><small>Arkadaşlarına vereceğin parola. En az 10 karakter, 4-5 kelimelik bir cümle önerilir.</small></label>
@@ -917,7 +917,7 @@ function showSetup() {
     if (p1 !== p2) return fail('İki parola aynı değil.');
     let lib = emptyLib();
     const f = $('#file').files[0];
-    if (f) { try { lib = JSON.parse(await f.text()); if (!Array.isArray(lib.books)) throw 0; } catch (e) { return fail('Seçilen dosya bir Malyaz içerik dosyası değil.'); } }
+    if (f) { try { lib = JSON.parse(await f.text()); if (!Array.isArray(lib.books)) throw 0; } catch (e) { return fail('Seçilen dosya bir MAYA içerik dosyası değil.'); } }
     const a = { token: $('#tk').value.trim(), repo: $('#rp').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''), sha: null };
     btn.disabled = true; btn.textContent = 'Şifreleniyor…';
     const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
@@ -1041,4 +1041,4 @@ function registerSW() {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
 }
 
-boot().catch(e => { console.error(e); $('#app').innerHTML = '<div class="setup"><h1>Malyaz</h1><p>Uygulama açılamadı. Sayfayı yenile.</p></div>'; });
+boot().catch(e => { console.error(e); $('#app').innerHTML = '<div class="setup"><h1>MAYA</h1><p>Uygulama açılamadı. Sayfayı yenile.</p></div>'; });

@@ -1,5 +1,5 @@
-/* Malyaz çevrimdışı çalışma */
-const CACHE = 'malyaz-1.0.0';
+/* MAYA çevrimdışı çalışma */
+const CACHE = 'malyaz-1.0.1';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'ebru.js', 'manifest.webmanifest',
   'fonts/Lora-Variable.woff', 'fonts/Lora-Italic-Variable.woff', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });

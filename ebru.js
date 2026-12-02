@@ -1,4 +1,4 @@
-/* Malyaz — ebru (kâğıt marmorlama) üreticisi.
+/* MAYA — ebru (kâğıt marmorlama) üreticisi.
    Damla ve tarak hareketleri, Jaffer'in "Mathematical Marbling" formülleriyle hesaplanır.
    Aynı tohum her zaman aynı deseni verir. */
 (function (g) {
